@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image, ImageCms, ImageDraw, ImageFont
 
 Image.MAX_IMAGE_PIXELS = None
-BASE = pathlib.Path(__file__).resolve().parents[2]          # 客厅设计/
+BASE = pathlib.Path(__file__).resolve().parents[1]          # 画墙/(2026-11-10 改:项目搬家后脚本在 画墙/脚本/)
 LIB = BASE.parent/"名画库"
 OUT = BASE/"06_打印稿"; OUT.mkdir(exist_ok=True)
 SRC = LIB/"透纳_J.M.W.Turner_1775-1851/油画/1842_暴风雪——离港口不远的汽船/原图.jpg"

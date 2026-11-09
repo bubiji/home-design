@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageCms, ImageDraw, ImageFont
 
 Image.MAX_IMAGE_PIXELS = None
-BASE = pathlib.Path(__file__).resolve().parents[2]          # 客厅设计/
+BASE = pathlib.Path(__file__).resolve().parents[1]          # 画墙/(2026-11-10 改:项目搬家后脚本在 画墙/脚本/)
 LIB = BASE.parent/"名画库"
 OUT = BASE/"06_打印稿"; OUT.mkdir(exist_ok=True)
 SRC = LIB/"米勒_Jean-François.Millet_1814-1875/油画/1868_春/原图.jpg"

@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image, ImageCms
 
 Image.MAX_IMAGE_PIXELS = None
-BASE = pathlib.Path(__file__).resolve().parents[2]          # 客厅设计/
+BASE = pathlib.Path(__file__).resolve().parents[1]          # 画墙/(2026-11-10 改:项目搬家后脚本在 画墙/脚本/)
 LIB = BASE.parent/"名画库"
 OUT = BASE/"06_打印稿"/"待印五幅_填边_20261027"; OUT.mkdir(parents=True, exist_ok=True)
 SRGB = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB"))

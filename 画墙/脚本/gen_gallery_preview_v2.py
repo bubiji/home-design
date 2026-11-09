@@ -4,7 +4,7 @@
 位置取自 room_v4.json「画墙_方案1_v4」；输出自包含 HTML。URL 加 #s=b 可直接打开某个方案。"""
 import base64, json, math, pathlib, re, subprocess, tempfile
 
-BASE = pathlib.Path(__file__).resolve().parents[2]          # 客厅设计/
+BASE = pathlib.Path(__file__).resolve().parents[1]          # 画墙/(2026-11-10 改:项目搬家后脚本在 画墙/脚本/)
 ART = BASE/"04_名画素材"
 OUT = BASE/"画墙预览_v2.html"
 ROOM = json.loads((BASE/"room_v4.json").read_text(encoding="utf-8"))["画墙_方案1_v4"]
