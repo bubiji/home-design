@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>书房中的学者 解析</title>
+<style>
+:root{--paper:#f5efe3;--ink:#2b2620;--mute:#6f665a;--line:#d8ccb6;--red:#b0261e;--blue:#1e5aa0;--green:#28783c;--card:#fbf8f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 "Hiragino Sans GB","PingFang SC","Songti SC",serif}
+main{max-width:980px;margin:0 auto;padding:48px 20px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:32px}
+.kicker{color:var(--mute);font-size:14px;letter-spacing:.15em}
+h1{font-size:34px;line-height:1.3;margin:6px 0 4px;font-weight:600}
+.sub{color:var(--mute);font-size:15px}
+h2{font-size:22px;margin:48px 0 12px;font-weight:600;border-left:4px solid var(--ink);padding-left:12px}
+figure{margin:0}
+figure img{width:100%;display:block;border:1px solid var(--line);background:#fff}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:720px){.two{grid-template-columns:1fr}h1{font-size:27px}td.l{white-space:normal}}
+ol.key{padding-left:0;list-style:none;counter-reset:k}
+ol.key li{counter-increment:k;position:relative;padding-left:40px;margin:10px 0}
+ol.key li::before{content:counter(k);position:absolute;left:0;top:3px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:600 14px/26px sans-serif;text-align:center}
+table{border-collapse:collapse;width:100%;margin:12px 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+td:first-child{white-space:nowrap}
+th{background:#efe6d4;font-weight:600}
+td.l{font-family:"Times New Roman",serif;letter-spacing:.06em;white-space:nowrap}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0}
+.src{font-size:14px;color:var(--mute)}
+sup a{font-size:12px;text-decoration:none;color:var(--mute)}
+blockquote{margin:14px 0;padding:10px 18px;border-left:3px solid var(--line);color:#4a4238;background:var(--card)}
+ul.dates li{margin:6px 0}
+a{color:var(--blue)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--mute)}
+footer li{margin:4px 0}
+/* 打印：版式同网页，A4 三页（原图 / 导览与圆盘 / 含义、来历与出处） */
+@media print{
+  @page{size:A4 portrait;margin:12mm 14mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:9.6pt;line-height:1.58}
+  main{max-width:none;padding:0}
+  header{padding-bottom:3mm;margin-bottom:4mm}
+  .kicker{font-size:8pt}
+  h1{font-size:20pt;margin:1mm 0}
+  .sub{font-size:8.5pt}
+  h2{font-size:12.5pt;margin:4.5mm 0 1.8mm;padding-left:3mm;border-left-width:1.2mm;break-after:avoid}
+  h2.pb{break-before:page;margin-top:0}
+  figure img{border-width:.2mm}
+  figcaption{font-size:8pt;margin-top:1.5mm}
+  figure.hero img{width:auto;max-width:100%;height:208mm;margin:0 auto}
+  .two{gap:6mm;grid-template-columns:58mm 1fr}
+  ol.key{margin:0}
+  ol.key li{padding-left:7mm;margin:0 0 2mm}
+  ol.key li::before{width:4.8mm;height:4.8mm;font:600 8pt/4.8mm sans-serif;top:.6mm}
+  figure.disc img{width:auto;height:58mm;margin:0 auto}
+  table{margin:2.5mm 0;font-size:9pt}
+  th,td{padding:1.4mm 2.5mm;border-width:.2mm}
+  .dot{width:2.8mm;height:2.8mm;margin-right:1mm}
+  .src{font-size:8pt}
+  .card{padding:1.5mm 3.5mm;margin:1.5mm 0;border-radius:1.5mm;border-width:.2mm;break-inside:avoid}
+  .card h3{font-size:10pt;margin:0 0 .5mm}
+  blockquote{margin:2mm 0;padding:1.5mm 4mm}
+  ul.dates{margin:1mm 0}
+  ul.dates li{margin:.6mm 0}
+  a{color:inherit;text-decoration:none}
+  sup a{font-size:6.5pt}
+  footer{margin-top:4mm;padding-top:2mm;font-size:7.2pt;line-height:1.42}
+  footer ol{margin:1mm 0;padding-left:5mm}
+  footer li{margin:.3mm 0}
+  footer .ann{display:none}
+  footer li a[href^="http"]::after{content:" " attr(href);color:var(--mute);word-break:break-all}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">REMBRANDT · c. 1652 · 蚀刻版画</div>
+  <h1>书房中的学者（又称《浮士德》）</h1>
+  <div class="sub">伦勃朗·范莱因 ｜ 蚀刻、干刻与雕版，印于中国纸 ｜ 21.0 × 16.1 cm ｜ 阿姆斯特丹国家博物馆 RP-P-OB-521 ｜ Bartsch 270<sup><a href="#s1">[1]</a></sup></div>
+</header>
+
+<figure class="hero">
+  <img src="解析_原图.jpg" alt="伦勃朗《书房中的学者》原图">
+  <figcaption>原图：阿姆斯特丹国家博物馆藏本，公有领域<sup><a href="#s1">[1]</a></sup>。</figcaption>
+</figure>
+
+<h2 class="pb">画面导览</h2>
+<div class="two">
+  <figure><img src="解析_标注.jpg" alt="画面标注"><figcaption>编号对应右侧说明。本节据原图观察。</figcaption></figure>
+  <div>
+    <ol class="key">
+      <li><b>学者</b>：戴白头巾、披长袍，双手撑着书桌起身，转头望向窗前的光。</li>
+      <li><b>窗</b>：尖拱花窗。屋里几乎全暗，亮光只从这里来。</li>
+      <li><b>发光圆盘</b>：悬在窗前，四周放射细密的光线，上面刻着三圈文字，是整幅画的谜题所在。</li>
+      <li><b>书桌</b>：上面摊着纸和书。</li>
+      <li><b>地球仪</b>：在右下角，和书桌一起交代这是一间学者的书房。</li>
+    </ol>
+    <p>整幅画的戏剧性在于明暗：满屋浓重的排线和窗前一团强光对比，学者的身体还在书桌前，目光已经离开了书本。</p>
+  </div>
+</div>
+
+<h2>圆盘上的三圈文字</h2>
+<figure class="disc">
+  <img src="解析_圆盘.jpg" alt="圆盘放大分层">
+  <figcaption>圆盘放大，三种颜色标出三层文字。</figcaption>
+</figure>
+<table>
+  <tr><th>位置</th><th>文字</th><th>含义</th></tr>
+  <tr><td><span class="dot" style="background:var(--red)"></span>中心</td><td class="l">INRI</td><td>拉丁文 <i>Iesus Nazarenus Rex Iudaeorum</i>：「拿撒勒人耶稣，犹太人的王」，即十字架上方那块牌子的缩写。Te Papa 说，圆里只有这一层能立刻认出<sup><a href="#s2">[2]</a></sup>。</td></tr>
+  <tr><td><span class="dot" style="background:var(--blue)"></span>中圈</td><td class="l">ADAM TE DAGERAM</td><td>不是任何一种正常语言，含义至今没有定论<sup><a href="#s2">[2]</a><a href="#s3">[3]</a></sup>。</td></tr>
+  <tr><td><span class="dot" style="background:var(--green)"></span>外圈</td><td class="l">AMRTET ALGAR ALGASTNA</td><td>同上<sup><a href="#s2">[2]</a><a href="#s3">[3]</a></sup>。</td></tr>
+</table>
+<p class="src">转写依菲茨威廉藏品记录与莱顿 Lakenhal 博物馆<sup><a href="#s3">[3]</a><a href="#s4">[4]</a></sup>，馆方用「+」分隔各词。卢浮宫著录中圈作「TÂ」、外圈 ALGAR 作「AGLAR」<sup><a href="#s6">[6]</a></sup>。放大原图可见中圈的 E 像反写的「3」，这是本稿对原图的观察，未见出处明说。</p>
+
+<h2>这些字母是什么意思</h2>
+<p>至今没有公认的解读。博物馆和研究者提出过四种说法：</p>
+<div class="card"><h3>① 卡巴拉式字谜</h3><p>Te Papa 称之为卡巴拉式的字母重排（anagram）<sup><a href="#s2">[2]</a></sup>；Lakenhal 博物馆说「可能是字母重排」<sup><a href="#s4">[4]</a></sup>；乌菲兹美术馆介绍，有人认为这段文字指向希伯来神秘主义的卡巴拉学者<sup><a href="#s5">[5]</a></sup>。后来不少研究专门解这个谜<sup><a href="#s2">[2]</a></sup>，没有公认答案。</p></div>
+<div class="card"><h3>② 善良天使的警告</h3><p>P. Leendertz 认为，闪光的显现是一位善良的天使，警告浮士德不要与魔鬼立约（据 Te Papa 转述）<sup><a href="#s2">[2]</a></sup>。</p></div>
+<div class="card"><h3>③ 画的是索齐尼</h3><p>Te Papa 称影响最大的是 Henri van de Waal 的说法：画中人是索齐尼派创始人 Faustus Socinus，那段字谜除了让人读不懂，没有别的作用<sup><a href="#s2">[2]</a></sup>。</p></div>
+<div class="card"><h3>④ 信仰的寓言</h3><p>Lyckle de Vries 认为这是一幅信仰的寓言，对应《哥林多前书》13:12「我们如今仿佛对着镜子观看，模糊不清」<sup><a href="#s2">[2]</a></sup>。菲茨威廉博物馆也给出两种读法：一是神启降临、受感召而顿悟的一刻；二是信仰的寓言，铭文大多读不出来，提醒人的知识是片面而含糊的<sup><a href="#s3">[3]</a></sup>。</p></div>
+
+<h2>为什么叫「浮士德」</h2>
+<p>今天的标题都是后人起的，画中人是谁至今有争议<sup><a href="#s2">[2]</a><a href="#s7">[7]</a></sup>：</p>
+<ul class="dates">
+  <li><b>1679 年</b>：Clement de Jonghe 的财产清单称它为「正在工作的炼金术士」<sup><a href="#s2">[2]</a></sup>。</li>
+  <li><b>1731 年</b>：Valerius Roever 称它为「浮士德博士」<sup><a href="#s2">[2]</a></sup>；卢浮宫藏的一张印本下方也有 18 世纪手写的「Doctor Faustus」<sup><a href="#s6">[6]</a></sup>。</li>
+  <li><b>Charles Blanc 的目录</b>：称它为「荷兰哲学家 Fautreius 博士」<sup><a href="#s7">[7]</a></sup>。</li>
+  <li><b>1790 年</b>：歌德出版《浮士德·片段》，卷首铜版画是 Johann Heinrich Lips 据这幅画复刻的，也是歌德认可的第一幅《浮士德》插图<sup><a href="#s8">[8]</a></sup>。</li>
+  <li><b>1831 年</b>：雨果《巴黎圣母院》第七卷第四章用这幅画比拟克洛德·弗罗洛的密室<sup><a href="#s7">[7]</a><a href="#s9">[9]</a></sup>。</li>
+</ul>
+
+<h2>浮士德是谁</h2>
+<p>原型是文艺复兴时期四处游走的德国术士 Johann Georg Faust，身后成了民间传说<sup><a href="#s10">[10]</a></sup>。歌德《浮士德》第一部「夜」一场，他把哲学、法学、医学、神学全部苦读精通，却叹道：「如今我站在这里，可怜的傻瓜，并不比从前更聪明。」（第 358–359 行）读遍了书仍摸不到世界的本质，于是和魔鬼立约。第二部结尾，天使唱道<sup><a href="#s11">[11]</a></sup>：</p>
+<blockquote>凡自强不息者，我们终能救他。（第 11936–11937 行）</blockquote>
+<p>放回这幅画：学者在书桌前起身，光不是从书里来的，而是从窗外来的。光就在眼前，上面的字却读不全。<b>书本之外的那道光</b>，正是这幅画最动人的地方。</p>
+
+<footer>
+  <b>出处</b>
+  <ol>
+    <li id="s1"><a href="https://www.rijksmuseum.nl/en/collection/RP-P-OB-521">Rijksmuseum, RP-P-OB-521</a><span class="ann">（尺寸、技法、纸张、Bartsch 270、公有领域）</span></li>
+    <li id="s2"><a href="https://collections.tepapa.govt.nz/object/41254">Te Papa, object 41254</a><span class="ann">（George Bickham 摹本的解说，综述 Leendertz、van de Waal、de Vries 等人的研究；1679 清单、1731 Roever）</span></li>
+    <li id="s3"><a href="https://crossroads-spacesofknowing.fitzmuseum.cam.ac.uk/the-study/faust">Fitzwilliam Museum, Crossroads: Faust</a>；<a href="https://data.fitzmuseum.cam.ac.uk/id/object/46729">藏品记录 46729</a><span class="ann">（铭文转写、两种读法）</span></li>
+    <li id="s4"><a href="https://www.lakenhal.nl/en/collection/s-1623">Museum De Lakenhal, S 1623</a><span class="ann">（铭文转写、「可能是字母重排」）</span></li>
+    <li id="s5"><a href="https://www.uffizi.it/en/artworks/a-scholar-in-his-study-faust">Uffizi, A Scholar in his Study (Faust)</a><span class="ann">（卡巴拉）</span></li>
+    <li id="s6"><a href="https://collections.louvre.fr/en/ark:/53355/cl020517530">Louvre</a><span class="ann">（TÂ、AGLAR 拼法；18 世纪手写「Doctor Faustus」）</span></li>
+    <li id="s7"><a href="https://en.wikipedia.org/wiki/Doctor_Fautrieus">Wikipedia, Doctor Fautrieus</a><span class="ann">（Charles Blanc 目录名；雨果）</span></li>
+    <li id="s8"><a href="https://goethe.klassik-stiftung.de/de/highlights-aus-der-stiftung/Goethe-Faust-Fragment/">Klassik Stiftung Weimar, Goethe: Faust. Ein Fragment</a><span class="ann">（1790 卷首铜版画，Lips 复刻）</span></li>
+    <li id="s9"><a href="https://www.gutenberg.org/files/2610/2610-h/2610-h.htm">Victor Hugo, Notre-Dame de Paris</a><span class="ann">（第七卷第四章）</span></li>
+    <li id="s10"><a href="https://en.wikipedia.org/wiki/Johann_Georg_Faust">Wikipedia, Johann Georg Faust</a><span class="ann">（历史原型）</span></li>
+    <li id="s11"><a href="https://www.gutenberg.org/files/14591/14591-h/14591-h.htm">Goethe, Faust I</a>；<a href="https://www.poetryintranslation.com/PITBR/German/FaustIIActV.php">Faust II Act V</a><span class="ann">（两处引文与行号）</span></li>
+  </ol>
+  2026-12-09 由 Claude 与 Codex（gpt-6-astra，high）分别联网逐条核对。[3] 的两个菲茨威廉页面本次未能直接打开，依据搜索引擎收录的页面文字；[9][11] 由 Codex 核对。
+</footer>
+</main>
+</body>
+</html>
